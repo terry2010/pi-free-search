@@ -1,6 +1,6 @@
 {
   "name": "pi-free-search",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Keyless multi-engine web search for the pi coding agent — 25 free engines, failure-aware fallback, consensus fan-out",
   "type": "module",
   "license": "MIT",
