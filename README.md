@@ -53,3 +53,8 @@ All four are free (MIT), need no accounts or API keys, and share the same engine
 ## License
 
 MIT — derived from [dsh-free-search](https://www.npmjs.com/package/dsh-free-search) by dshtoo, original copyright retained.
+
+### free_fetch
+
+Since 0.2.0 the extension also registers `free_fetch` — fetch any web page and get its main content as clean markdown. Zero-config companion to `free_search`: search finds the candidates, `free_fetch` reads the actual page.
+

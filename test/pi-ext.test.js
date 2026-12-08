@@ -35,7 +35,7 @@ test("extension registers free_search tool with correct contract", async () => {
   assert.equal(typeof factory, "function");
   const pi = mockPi();
   factory(pi);
-  assert.equal(pi.tools.length, 2);
+  assert.equal(pi.tools.length, 3);
   const t = pi.tools[0];
   assert.equal(t.name, "free_search");
   assert.ok(t.description.length > 20);
@@ -87,3 +87,26 @@ test("free_search_test probe: unpinned run stays offline with per-engine lines",
   const out = await probe.execute("c5", {}, undefined);
   assert.match(out.content[0].text, /Engine test \(query "opencode"\)/);
 }, 60000);
+
+// ---------- free_fetch ----------
+
+test("free_fetch registered with url required", async () => {
+  const pi = mockPi();
+  const freeSearch = await load();
+  freeSearch(pi);
+  const tool = pi.tools.find((x) => x.name === "free_fetch");
+  assert.ok(tool, "free_fetch registered");
+  const names = pi.tools.map((x) => x.name).sort();
+  assert.deepEqual(names, ["free_fetch", "free_search", "free_search_test"]);
+});
+
+test("free_fetch extracts content from html endpoint", async () => {
+  const pi = mockPi();
+  const freeSearch = await load();
+  freeSearch(pi);
+  const tool = pi.tools.find((x) => x.name === "free_fetch");
+  const out = await tool.execute("1", { url: `http://127.0.0.1:${port}/somepage` }, null);
+  const text = out.content[0].text;
+  assert.match(text, /^Fetched: /);
+  assert.ok(text.length > 80, "extracted content present");
+});

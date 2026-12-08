@@ -8,7 +8,7 @@
  * The scheduler is long-lived per session so cooldown memory persists.
  */
 import { Type } from 'typebox'
-import { createScheduler, normalizeConfig } from 'free-search-core'
+import { createScheduler, normalizeConfig, fetchPage } from 'free-search-core'
 
 function formatResults(out, engineLabel) {
   const lines = [`Engine: ${engineLabel}`]
@@ -92,6 +92,25 @@ export default function freeSearch(pi) {
         }
       } catch (e) {
         return { content: [{ type: 'text', text: `probe failed: ${e instanceof Error ? e.message : String(e)}` }] }
+      }
+    },
+  })
+  pi.registerTool({
+    name: 'free_fetch',
+    label: 'free_fetch',
+    description:
+      'Fetch a web page and return its main content as clean markdown — read the actual page behind a search result. ' +
+      'Zero-config, no API key. Use after free_search when the snippet is not enough.',
+    parameters: Type.Object({
+      url: Type.String({ description: 'http(s) URL to fetch' }),
+      maxChars: Type.Optional(Type.Number({ description: 'Cap extracted content length, default 20000' })),
+    }),
+    async execute(_id, params, signal) {
+      try {
+        const page = await fetchPage({ url: params.url, maxChars: params.maxChars, signal })
+        return { content: [{ type: 'text', text: `Fetched: ${page.finalUrl} (${page.chars} chars${page.truncated ? ', truncated' : ''})\n\n${page.text}` }] }
+      } catch (e) {
+        return { content: [{ type: 'text', text: `fetch failed: ${e instanceof Error ? e.message : String(e)}` }] }
       }
     },
   })
