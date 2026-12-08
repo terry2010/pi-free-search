@@ -29,6 +29,8 @@ Ask your agent naturally:
 | `engine` | pin one engine — or `"all"` for parallel fan-out with consensus ranking |
 | `maxResults` | 1–30 |
 
+**`free_search_test`** — live health probe: which engines work in *your* network right now. Per-engine latency, result counts, failure classes. Pass `engine` to probe a single one, or nothing to probe them all.
+
 ## Why the chain matters
 
 Free engines fail differently: quota exhaustion, bot-walls, regional blocks. pi-free-search doesn't just fall back — it *classifies* each failure and remembers it with a per-class cooldown (persisted across sessions). A bot-walled engine is skipped for hours, quota-depleted ones for days. Your searches stay fast because dead engines don't get retried every time.

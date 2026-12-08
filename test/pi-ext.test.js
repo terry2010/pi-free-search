@@ -35,17 +35,20 @@ test("extension registers free_search tool with correct contract", async () => {
   assert.equal(typeof factory, "function");
   const pi = mockPi();
   factory(pi);
-  assert.equal(pi.tools.length, 1);
+  assert.equal(pi.tools.length, 2);
   const t = pi.tools[0];
   assert.equal(t.name, "free_search");
   assert.ok(t.description.length > 20);
   assert.ok(t.parameters, "typebox schema present");
+  const probe = pi.tools.find((x) => x.name === "free_search_test");
+  assert.ok(probe, "free_search_test registered");
+  assert.ok(probe.parameters, "probe schema present");
 });
 
 test("free_search executes fallback search and formats results", async () => {
   const pi = mockPi();
   (await load())(pi);
-  const out = await pi.tools[0].execute("c1", { query: "opencode" }, undefined);
+  const out = await pi.tools.find((x) => x.name === "free_search").execute("c1", { query: "opencode" }, undefined);
   const text = out.content[0].text;
   assert.match(text, /Engine: /);
   assert.match(text, /example\.com/);
@@ -54,7 +57,7 @@ test("free_search executes fallback search and formats results", async () => {
 test("free_search engine=all returns fan-out format with per-engine breakdown", async () => {
   const pi = mockPi();
   (await load())(pi);
-  const out = await pi.tools[0].execute("c2", { query: "opencode", engine: "all" }, undefined);
+  const out = await pi.tools.find((x) => x.name === "free_search").execute("c2", { query: "opencode", engine: "all" }, undefined);
   const text = out.content[0].text;
   assert.match(text, /unique results/);
   assert.match(text, /per-engine/);
@@ -63,6 +66,24 @@ test("free_search engine=all returns fan-out format with per-engine breakdown", 
 test("free_search empty query returns readable error, never throws", async () => {
   const pi = mockPi();
   (await load())(pi);
-  const out = await pi.tools[0].execute("c3", { query: "" }, undefined);
+  const out = await pi.tools.find((x) => x.name === "free_search").execute("c3", { query: "" }, undefined);
   assert.match(out.content[0].text, /failed|required|error/i);
 });
+
+test("free_search_test probe: pinned engine reports ok/failure line offline", async () => {
+  const pi = mockPi();
+  (await load())(pi);
+  const probe = pi.tools.find((x) => x.name === "free_search_test");
+  const out = await probe.execute("c4", { engine: "bing" }, undefined);
+  const text = out.content[0].text;
+  assert.match(text, /Engine test/);
+  assert.match(text, /bing/);
+}, 30000);
+
+test("free_search_test probe: unpinned run stays offline with per-engine lines", async () => {
+  const pi = mockPi();
+  (await load())(pi);
+  const probe = pi.tools.find((x) => x.name === "free_search_test");
+  const out = await probe.execute("c5", {}, undefined);
+  assert.match(out.content[0].text, /Engine test \(query "opencode"\)/);
+}, 60000);

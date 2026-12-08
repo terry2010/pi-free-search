@@ -25,7 +25,7 @@ Web search usually requires signing up for an API key and often a credit card. f
 
 - npm package: https://www.npmjs.com/package/pi-free-search
 - `pi install npm:pi-free-search`
-- Registers one tool: `free_search` with args `query` (required), `engine` (pin one or `"all"` for fan-out), `maxResults` (1-30)
+- Registers two tools: `free_search` (`query` required; `engine` pin or `"all"` for fan-out; `maxResults` 1-30) and `free_search_test` (live engine health probe, optional `engine` arg)
 
 ## Links
 

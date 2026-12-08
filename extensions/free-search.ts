@@ -61,4 +61,38 @@ export default function freeSearch(pi) {
       }
     },
   })
+  pi.registerTool({
+    name: 'free_search_test',
+    label: 'free_search_test',
+    description:
+      'Live health probe for the search engine chain. Tests which engines actually work in the current network right now — ' +
+      'per-engine latency, result counts and failure classes (quota/bot-wall/auth/region). Pass engine to probe a single one.',
+    parameters: Type.Object({
+      engine: Type.Optional(Type.String({ description: 'Probe only this engine. Omit to probe every usable engine in the chain.' })),
+    }),
+    async execute(_id, params, signal) {
+      try {
+        const single = typeof params?.engine === 'string' && params.engine.trim() ? params.engine.trim() : null
+        const states = scheduler.status(cfg)
+        const targets = single ? [{ id: single }] : states.filter((st) => st.usable)
+        const lines = []
+        for (const target of targets) {
+          const r = await scheduler.testEngine(target.id, cfg)
+          lines.push(
+            r.ok
+              ? `- ${r.engine}: ok · ${r.count} result(s) · ${r.ms}ms`
+              : `- ${r.engine}: ${r.skipped ? 'skipped' : 'failed'} · ${r.error}${r.class ? ` [${r.class}]` : ''}`,
+          )
+        }
+        const summary = states
+          .filter((st) => st.cooling || (!st.usable && st.keyless))
+          .map((st) => `- ${st.id}: ${st.cooling ? 'cooling down' : 'not usable (disabled/missing config)'}`)
+        return {
+          content: [{ type: 'text', text: ['Engine test (query "opencode"):', ...lines, ...(summary.length ? ['', 'Inactive:', ...summary] : [])].join('\n') }],
+        }
+      } catch (e) {
+        return { content: [{ type: 'text', text: `probe failed: ${e instanceof Error ? e.message : String(e)}` }] }
+      }
+    },
+  })
 }
