@@ -1,7 +1,7 @@
 {
   "name": "pi-free-search",
   "version": "0.2.0",
-  "description": "Keyless multi-engine web search for the pi coding agent \u2014 25 free engines, failure-aware fallback, consensus fan-out",
+  "description": "Keyless multi-engine web search for the pi coding agent — 25 free engines, failure-aware fallback, consensus fan-out",
   "type": "module",
   "license": "MIT",
   "keywords": [
@@ -37,5 +37,9 @@
     "url": "git+https://github.com/terry2010/pi-free-search.git"
   },
   "homepage": "https://github.com/terry2010/pi-free-search",
-  "bugs": "https://github.com/terry2010/pi-free-search/issues"
+  "bugs": "https://github.com/terry2010/pi-free-search/issues",
+  "scripts": {
+    "test": "node --test test/pi-ext.test.js",
+    "test:e2e": "node --test test/e2e.test.js"
+  }
 }
