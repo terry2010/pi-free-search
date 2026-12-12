@@ -28,7 +28,7 @@ Ask the agent to run `free_search_test` — it probes every engine live and repo
 
 - **OpenCode editor** → `opencode-free-search` · **Kilo CLI** → `kilo-free-search`
 - **Any MCP host** → `@free-search/mcp` (canonical MCP shell)
-- **Terminal / scripting** → `free-search` or `free-search-cli`
+- **Terminal / scripting** → `free-search-cli` (canonical CLI — `npx -y free-search-cli` is bin-collision-immune)
 - **Embedding in your own app** → `free-search-core` is the engine library
 
 ## Troubleshooting
