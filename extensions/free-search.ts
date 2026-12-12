@@ -1,10 +1,11 @@
 /**
  * extensions/free-search.ts — pi extension entry: keyless multi-engine web search.
  *
- * Registers a single `free_search` tool backed by free-search-core:
- * - default: failure-aware fallback chain (first healthy engine wins)
- * - engine pinned: force one engine
- * - engine "all": parallel fan-out with consensus-ranked merged results
+ * Registers three tools backed by free-search-core:
+ * - free_search: failure-aware fallback chain (first healthy engine wins),
+ *   engine pinning, or "all" parallel fan-out with consensus-ranked results
+ * - free_search_test: live per-engine health probe
+ * - free_fetch: page → clean markdown
  * The scheduler is long-lived per session so cooldown memory persists.
  */
 import { Type } from 'typebox'

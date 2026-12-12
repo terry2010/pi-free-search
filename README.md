@@ -2,10 +2,11 @@
 
 **Keyless multi-engine web search for the [pi](https://github.com/earendil-works/pi-coding-agent) coding agent — 25 free engines, no API keys.**
 
-One `free_search` tool backed by the failure-aware fallback chain: engines are tried in order, failures classified and remembered, and `"all"` fans out to every engine in parallel with consensus-ranked results. Thin extension over [free-search-core](https://github.com/terry2010/free-search-core).
+Three tools backed by the failure-aware fallback chain: `free_search` tries engines in order, classifies and remembers failures, and `"all"` fans out to every engine in parallel with consensus-ranked results; `free_fetch` reads the actual page; `free_search_test` probes live engine health. Thin extension over [free-search-core](https://github.com/terry2010/free-search-core).
 
 [![npm](https://img.shields.io/npm/v/pi-free-search)](https://www.npmjs.com/package/pi-free-search)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![core](https://img.shields.io/badge/core-free--search--core-blue)](https://www.npmjs.com/package/free-search-core)
 
 ## Install
 
@@ -31,6 +32,8 @@ Ask your agent naturally:
 
 **`free_search_test`** — live health probe: which engines work in *your* network right now. Per-engine latency, result counts, failure classes. Pass `engine` to probe a single one, or nothing to probe them all.
 
+**`free_fetch`** — fetch any web page and get its main content as clean markdown. Zero-config companion to `free_search`: search finds the candidates, `free_fetch` reads the actual page. Useful when the snippet is not enough.
+
 ## Why the chain matters
 
 Free engines fail differently: quota exhaustion, bot-walls, regional blocks. pi-free-search doesn't just fall back — it *classifies* each failure and remembers it with a per-class cooldown (persisted across sessions). A bot-walled engine is skipped for hours, quota-depleted ones for days. Your searches stay fast because dead engines don't get retried every time.
@@ -41,20 +44,19 @@ Free engines fail differently: quota exhaustion, bot-walls, regional blocks. pi-
 
 ## The free-search family
 
-One engine layer, four ways to use it — pick yours:
+One engine layer, many ways to use it — pick yours:
 
-- **[free-search](https://github.com/terry2010/free-search)** — the command-line tool and MCP server. Type `free-search "anything"` in your terminal, or plug it into Claude Code / Cursor / any MCP host. **Start here if unsure.**
-- **[free-search-core](https://github.com/terry2010/free-search-core)** — the engine library everything is built on: 25 search engines, zero dependencies, zero API keys. For developers embedding search in their own tools.
-- **[opencode-free-search](https://github.com/terry2010/opencode-free-search)** — the plugin for the OpenCode AI editor. Routes its built-in web search through the 25-engine chain.
-- **[pi-free-search](https://github.com/terry2010/pi-free-search)** — the extension for the pi terminal coding agent.
+- **[pi-free-search](https://www.npmjs.com/package/pi-free-search)** — this package, the pi extension.
+- **[free-search](https://www.npmjs.com/package/free-search)** — the command-line tool (`free-search "anything"`) and `--mcp` mode for any MCP host. **Start here if unsure.**
+- **[free-search-core](https://www.npmjs.com/package/free-search-core)** — the engine library everything is built on: 25 search engines, zero dependencies, zero API keys. For developers embedding search in their own tools.
+- **[@free-search/mcp](https://www.npmjs.com/package/@free-search/mcp)** — the canonical MCP shell; every family host plugin wraps it.
+- **[opencode-free-search](https://www.npmjs.com/package/opencode-free-search)** — the plugin for the OpenCode AI editor.
+- **[kilo-free-search](https://www.npmjs.com/package/kilo-free-search)** — the native plugin for the Kilo CLI.
+- **[claude-free-search](https://github.com/terry2010/claude-free-search)** — the flagship plugin repo covering Claude Code and the Codex/Grok marketplaces; also the source format for the Cline, Copilot, Cursor, Junie and Vibe integrations.
 
-All four are free (MIT), need no accounts or API keys, and share the same engine core.
+All are free (MIT), need no accounts or API keys, and share the same engine core.
 
 ## License
 
 MIT — derived from [dsh-free-search](https://www.npmjs.com/package/dsh-free-search) by dshtoo, original copyright retained.
-
-### free_fetch
-
-Since 0.2.0 the extension also registers `free_fetch` — fetch any web page and get its main content as clean markdown. Zero-config companion to `free_search`: search finds the candidates, `free_fetch` reads the actual page.
 
