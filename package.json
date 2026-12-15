@@ -1,6 +1,6 @@
 {
   "name": "pi-free-search",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Keyless multi-engine web search for the pi coding agent — 25 free engines, failure-aware fallback, consensus fan-out",
   "type": "module",
   "license": "MIT",
@@ -37,7 +37,7 @@
     "llms-install.md"
   ],
   "dependencies": {
-    "free-search-core": "^0.2.0"
+    "free-search-core": "^0.2.18"
   },
   "peerDependencies": {
     "typebox": "*"

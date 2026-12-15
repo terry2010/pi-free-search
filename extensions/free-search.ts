@@ -9,7 +9,7 @@
  * The scheduler is long-lived per session so cooldown memory persists.
  */
 import { Type } from 'typebox'
-import { createScheduler, normalizeConfig, fetchPage } from 'free-search-core'
+import { createScheduler, normalizeConfig, loadUserConfig, fetchPage } from 'free-search-core'
 
 function formatResults(out, engineLabel) {
   const lines = [`Engine: ${engineLabel}`]
@@ -36,7 +36,8 @@ function formatFanout(out) {
 
 export default function freeSearch(pi) {
   const scheduler = createScheduler({ env: process.env })
-  const cfg = normalizeConfig({})
+  // User control file ~/.free-search/config.json applies: chain/disabledEngines/searxngUrl.
+  const cfg = normalizeConfig(loadUserConfig())
 
   pi.registerTool({
     name: 'free_search',

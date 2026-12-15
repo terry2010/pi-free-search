@@ -40,7 +40,11 @@ Free engines fail differently: quota exhaustion, bot-walls, regional blocks. pi-
 
 ## Fan-out mode
 
-`engine: "all"` — every healthy engine in parallel, results deduplicated by URL and ranked by how many engines agree. Cross-validated answers float to the top; the per-engine breakdown shows exactly who contributed what. Ideal for verification — but each call spends one round of every anonymous quota, so keep it for queries that matter.
+`engine: "all"` — every healthy engine in parallel, results deduplicated by URL and ranked by how many engines agree. Multi-engine agreement floats to the top; the per-engine breakdown shows exactly who contributed what. Ideal for high-stakes queries — but agreement is a prioritization signal, not proof: several engines can surface the same popular page, so verify key claims by fetching the sources. Each call spends one round of every anonymous quota, so keep it for queries that matter.
+
+## User configuration
+
+The shared user control file `~/.free-search/config.json` applies here too — `chain`, `disabledEngines`, `searxngUrl`, `keys`, `blockedDomains`, `maxResults`, default `timeRange` — loaded once at startup, invalid entries dropped. `FS_CONFIG` env overrides the path.
 
 ## The free-search family
 
